@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#6366f1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS – Personal Life Optimization System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<!-- ONBOARDING SCREEN -->
+<div id="onboarding" class="onboarding-screen hidden">
+  <div class="onboarding-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="onboarding-card">
+    <div class="logo-mark">⬡</div>
+    <h1 class="onboarding-title">LifeOS</h1>
+    <p class="onboarding-sub">Your personal life optimization system.</p>
+    <p class="onboarding-desc">Track, grow, and gamify every dimension of your life.</p>
+    <div class="input-group">
+      <input type="text" id="usernameInput" placeholder="Enter your name to begin..." maxlength="24" autocomplete="off">
+      <button id="startBtn" class="btn-primary">Initialize System →</button>
+    </div>
+    <p class="onboarding-hint">No account needed. Everything stays on your device.</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="app-container hidden">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">LifeOS</span>
+    </div>
+    <div class="user-card">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">User</div>
+        <div class="user-level" id="sidebarLevel">Level 1 · Novice</div>
+      </div>
+    </div>
+    <div class="xp-mini">
+      <div class="xp-mini-bar"><div class="xp-mini-fill" id="xpMiniFill"></div></div>
+      <span class="xp-mini-label" id="xpMiniLabel">0 / 100 XP</span>
+    </div>
+    <ul class="nav-links">
+      <li class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">◈</span><span>Dashboard</span>
+      </li>
+      <li class="nav-item" data-section="tasks">
+        <span class="nav-icon">◉</span><span>Tasks</span>
+        <span class="nav-badge" id="taskBadge">0</span>
+      </li>
+      <li class="nav-item" data-section="study">
+        <span class="nav-icon">◎</span><span>Study</span>
+      </li>
+      <li class="nav-item" data-section="fitness">
+        <span class="nav-icon">◐</span><span>Fitness</span>
+      </li>
+      <li class="nav-item" data-section="goals">
+        <span class="nav-icon">◆</span><span>Goals</span>
+      </li>
+      <li class="nav-item" data-section="focus">
+        <span class="nav-icon">◷</span><span>Focus</span>
+      </li>
+      <li class="nav-item" data-section="coach">
+        <span class="nav-icon">◈</span><span>AI Coach</span>
+      </li>
+    </ul>
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  </nav>
+
+  <!-- MOBILE HAMBURGER -->
+  <button class="hamburger" id="hamburger">☰</button>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- DASHBOARD SECTION -->
+    <section class="section active" id="section-dashboard">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Dashboard</h2>
+          <p class="section-sub" id="dashGreeting">Good morning, User</p>
+        </div>
+        <div class="header-right">
+          <div class="streak-badge">
+            <span class="streak-fire">🔥</span>
+            <span id="streakCount">0</span>
+            <span class="streak-label">day streak</span>
+          </div>
+          <div class="date-badge" id="dateBadge"></div>
+        </div>
+      </div>
+
+      <!-- Daily Progress -->
+      <div class="daily-progress-card">
+        <div class="dp-header">
+          <span>Daily Progress</span>
+          <span id="dpPercent">0%</span>
+        </div>
+        <div class="dp-bar">
+          <div class="dp-fill" id="dpFill"></div>
+        </div>
+        <div class="dp-meta" id="dpMeta">0 of 0 tasks completed today</div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card glow-gold">
+          <div class="stat-icon">✦</div>
+          <div class="stat-value" id="statXP">0</div>
+          <div class="stat-label">Total XP</div>
+        </div>
+        <div class="stat-card glow-blue">
+          <div class="stat-icon">⬡</div>
+          <div class="stat-value" id="statLevel">1</div>
+          <div class="stat-label">Current Level</div>
+        </div>
+        <div class="stat-card glow-green">
+          <div class="stat-icon">✓</div>
+          <div class="stat-value" id="statTasksDone">0</div>
+          <div class="stat-label">Tasks Done</div>
+        </div>
+        <div class="stat-card glow-purple">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-label">Best Streak</div>
+        </div>
+      </div>
+
+      <!-- Level Progress -->
+      <div class="level-card">
+        <div class="level-header">
+          <span class="level-tag" id="levelTagDash">Novice</span>
+          <span class="level-xp" id="levelXPDash">0 / 100 XP to next level</span>
+        </div>
+        <div class="level-bar">
+          <div class="level-fill" id="levelFillDash"></div>
+        </div>
+      </div>
+
+      <!-- Quick Sections -->
+      <div class="quick-grid">
+        <!-- Today's Tasks -->
+        <div class="quick-card">
+          <div class="qc-header">
+            <span class="qc-title">Today's Tasks</span>
+            <button class="qc-link" onclick="showSection('tasks')">View All →</button>
+          </div>
+          <div id="dashTasks" class="dash-list">
+            <div class="empty-state">No tasks yet. Add some!</div>
+          </div>
+        </div>
+        <!-- Study Summary -->
+        <div class="quick-card">
+          <div class="qc-header">
+            <span class="qc-title">Study Log</span>
+            <button class="qc-link" onclick="showSection('study')">View All →</button>
+          </div>
+          <div id="dashStudy" class="dash-list">
+            <div class="empty-state">No study sessions yet.</div>
+          </div>
+        </div>
+        <!-- Fitness -->
+        <div class="quick-card">
+          <div class="qc-header">
+            <span class="qc-title">Fitness Log</span>
+            <button class="qc-link" onclick="showSection('fitness')">View All →</button>
+          </div>
+          <div id="dashFitness" class="dash-list">
+            <div class="empty-state">No workouts logged.</div>
+          </div>
+        </div>
+        <!-- Goals -->
+        <div class="quick-card">
+          <div class="qc-header">
+            <span class="qc-title">Active Goals</span>
+            <button class="qc-link" onclick="showSection('goals')">View All →</button>
+          </div>
+          <div id="dashGoals" class="dash-list">
+            <div class="empty-state">No goals set.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS SECTION -->
+    <section class="section" id="section-tasks">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Task Manager</h2>
+          <p class="section-sub">Complete tasks. Earn XP. Stay disciplined.</p>
+        </div>
+      </div>
+      <div class="add-card">
+        <input type="text" id="taskInput" class="text-input" placeholder="Add a new task...">
+        <select id="taskPriority" class="select-input">
+          <option value="low">Low (+5 XP)</option>
+          <option value="medium" selected>Medium (+10 XP)</option>
+          <option value="high">High (+20 XP)</option>
+        </select>
+        <button class="btn-primary" onclick="addTask()">+ Add Task</button>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterTasks('all', this)">All</button>
+        <button class="filter-tab" onclick="filterTasks('pending', this)">Pending</button>
+        <button class="filter-tab" onclick="filterTasks('done', this)">Completed</button>
+      </div>
+      <div id="taskList" class="item-list"></div>
+    </section>
+
+    <!-- STUDY SECTION -->
+    <section class="section" id="section-study">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Study Tracker</h2>
+          <p class="section-sub">Track your learning. Build the habit.</p>
+        </div>
+      </div>
+      <div class="add-card">
+        <input type="text" id="studySubject" class="text-input" placeholder="Subject (e.g. Math, Chemistry)">
+        <input type="number" id="studyMinutes" class="num-input" placeholder="Minutes" min="1" max="600">
+        <input type="text" id="studyNotes" class="text-input" placeholder="Notes (optional)">
+        <button class="btn-primary" onclick="addStudySession()">Log Session (+15 XP)</button>
+      </div>
+      <div class="study-stats-row">
+        <div class="study-stat">
+          <div class="study-stat-val" id="totalStudyTime">0h 0m</div>
+          <div class="study-stat-label">Total Study Time</div>
+        </div>
+        <div class="study-stat">
+          <div class="study-stat-val" id="studySessionCount">0</div>
+          <div class="study-stat-label">Sessions</div>
+        </div>
+        <div class="study-stat">
+          <div class="study-stat-val" id="todayStudyTime">0m</div>
+          <div class="study-stat-label">Today</div>
+        </div>
+      </div>
+      <div id="studyList" class="item-list"></div>
+    </section>
+
+    <!-- FITNESS SECTION -->
+    <section class="section" id="section-fitness">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Fitness Tracker</h2>
+          <p class="section-sub">Log workouts. Track progress. Build strength.</p>
+        </div>
+      </div>
+      <div class="add-card">
+        <input type="text" id="workoutName" class="text-input" placeholder="Workout (e.g. 50 Pushups, 5km Run)">
+        <input type="number" id="workoutDuration" class="num-input" placeholder="Duration (min)" min="1">
+        <select id="workoutType" class="select-input">
+          <option value="strength">Strength</option>
+          <option value="cardio">Cardio</option>
+          <option value="flexibility">Flexibility</option>
+          <option value="sport">Sport</option>
+        </select>
+        <button class="btn-primary" onclick="addWorkout()">Log Workout (+20 XP)</button>
+      </div>
+      <div class="weight-row">
+        <input type="number" id="weightInput" class="num-input" placeholder="Log weight (kg)" step="0.1">
+        <button class="btn-secondary" onclick="logWeight()">Log Weight</button>
+      </div>
+      <div class="fitness-stats-row">
+        <div class="study-stat">
+          <div class="study-stat-val" id="totalWorkouts">0</div>
+          <div class="study-stat-label">Total Workouts</div>
+        </div>
+        <div class="study-stat">
+          <div class="study-stat-val" id="totalWorkoutTime">0h</div>
+          <div class="study-stat-label">Total Hours</div>
+        </div>
+        <div class="study-stat">
+          <div class="study-stat-val" id="currentWeight">--</div>
+          <div class="study-stat-label">Current Weight</div>
+        </div>
+      </div>
+      <div id="fitnessList" class="item-list"></div>
+    </section>
+
+    <!-- GOALS SECTION -->
+    <section class="section" id="section-goals">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Goals</h2>
+          <p class="section-sub">Define what matters. Track what counts.</p>
+        </div>
+      </div>
+      <div class="add-card">
+        <input type="text" id="goalTitle" class="text-input" placeholder="Goal title...">
+        <input type="text" id="goalDesc" class="text-input" placeholder="Description (optional)">
+        <input type="number" id="goalTarget" class="num-input" placeholder="Target (e.g. 100)" min="1">
+        <input type="text" id="goalUnit" class="text-input" placeholder="Unit (e.g. km, pages, hours)" style="max-width:160px">
+        <button class="btn-primary" onclick="addGoal()">+ Add Goal</button>
+      </div>
+      <div id="goalList" class="goal-grid"></div>
+    </section>
+
+    <!-- FOCUS / POMODORO SECTION -->
+    <section class="section" id="section-focus">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Focus Timer</h2>
+          <p class="section-sub">Pomodoro-style deep work sessions.</p>
+        </div>
+      </div>
+      <div class="pomodoro-container">
+        <div class="pomodoro-ring">
+          <svg class="pomo-svg" viewBox="0 0 200 200">
+            <circle class="pomo-track" cx="100" cy="100" r="88"/>
+            <circle class="pomo-progress" id="pomoCircle" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/>
+          </svg>
+          <div class="pomo-center">
+            <div class="pomo-mode" id="pomoMode">FOCUS</div>
+            <div class="pomo-time" id="pomoTime">25:00</div>
+            <div class="pomo-session" id="pomoSession">Session 1</div>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button class="pomo-btn" onclick="togglePomodoro()" id="pomoBtn">▶ Start</button>
+          <button class="pomo-btn pomo-reset" onclick="resetPomodoro()">↺ Reset</button>
+        </div>
+        <div class="pomo-mode-tabs">
+          <button class="pomo-tab active" onclick="setPomoMode('focus', this)">Focus 25m</button>
+          <button class="pomo-tab" onclick="setPomoMode('short', this)">Short Break 5m</button>
+          <button class="pomo-tab" onclick="setPomoMode('long', this)">Long Break 15m</button>
+        </div>
+        <div class="pomo-stats">
+          <div class="pomo-stat">
+            <div class="pomo-stat-val" id="pomoDone">0</div>
+            <div class="pomo-stat-label">Sessions Done</div>
+          </div>
+          <div class="pomo-stat">
+            <div class="pomo-stat-val" id="pomoTotalTime">0m</div>
+            <div class="pomo-stat-label">Focus Time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI COACH SECTION -->
+    <section class="section" id="section-coach">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">AI Coach</h2>
+          <p class="section-sub">Your intelligent life advisor. Always ready.</p>
+        </div>
+      </div>
+      <div class="coach-container">
+        <div class="coach-messages" id="coachMessages">
+          <div class="coach-msg bot">
+            <div class="bot-avatar">⬡</div>
+            <div class="msg-bubble">
+              Hey! I'm your LifeOS AI Coach. Tell me how you're feeling, ask for a plan, or type anything like <em>"I feel lazy"</em>, <em>"make my schedule"</em>, or <em>"motivate me"</em>. I'm here to help you optimize your life. 💪
+            </div>
+          </div>
+        </div>
+        <div class="coach-suggestions">
+          <button class="suggestion-btn" onclick="coachSuggest('I feel lazy')">😴 I feel lazy</button>
+          <button class="suggestion-btn" onclick="coachSuggest('Make my plan')">📋 Make my plan</button>
+          <button class="suggestion-btn" onclick="coachSuggest('Motivate me')">⚡ Motivate me</button>
+          <button class="suggestion-btn" onclick="coachSuggest('How am I doing')">📊 How am I doing</button>
+          <button class="suggestion-btn" onclick="coachSuggest('I need focus')">🎯 I need focus</button>
+          <button class="suggestion-btn" onclick="coachSuggest('Give me a workout')">💪 Give me a workout</button>
+        </div>
+        <div class="coach-input-row">
+          <input type="text" id="coachInput" class="text-input" placeholder="Ask your coach anything..." onkeydown="if(event.key==='Enter') sendCoachMessage()">
+          <button class="btn-primary" onclick="sendCoachMessage()">Send →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- LEVEL UP MODAL -->
+<div class="modal-overlay hidden" id="levelUpModal">
+  <div class="modal-card level-up-card">
+    <div class="level-up-icon">⬡</div>
+    <div class="level-up-title">LEVEL UP!</div>
+    <div class="level-up-sub" id="levelUpSub">You reached Level 2</div>
+    <div class="level-up-rank" id="levelUpRank">Apprentice</div>
+    <button class="btn-primary" onclick="closeLevelUp()">Continue →</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
